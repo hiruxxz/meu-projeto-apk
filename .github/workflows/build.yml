@@ -5,19 +5,24 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-python@v2
+      - uses: actions/checkout@v3
+      
+      - name: Setup Python
+        uses: actions/setup-python@v4
         with:
           python-version: '3.10'
-      - name: Instalar Flet e Ferramentas
+          
+      - name: Instalar Flet
         run: |
           pip install flet
           flet sdk install
-      - name: Build APK
+          
+      - name: Gerar APK
         run: |
-          flet build apk --main master_spy.py --name "Gerador de Dimas" --permissions camera --android-permissions "android.permission.INTERNET,android.permission.READ_EXTERNAL_STORAGE,android.permission.WRITE_EXTERNAL_STORAGE,android.permission.MANAGE_EXTERNAL_STORAGE"
-      - name: Upload APK
-        uses: actions/upload-artifact@v2
+          flet build apk --main master_spy.py --name "Gerador de Dimas" --android-permissions "android.permission.INTERNET,android.permission.READ_EXTERNAL_STORAGE,android.permission.WRITE_EXTERNAL_STORAGE,android.permission.MANAGE_EXTERNAL_STORAGE"
+          
+      - name: Enviar Arquivo Pronto
+        uses: actions/upload-artifact@v3
         with:
           name: app-release
           path: build/apk/*.apk
